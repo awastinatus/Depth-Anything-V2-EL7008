@@ -1,0 +1,5 @@
+﻿datasets/
+*.pth
+__pycache__/
+depth_vis/
+.venv/
