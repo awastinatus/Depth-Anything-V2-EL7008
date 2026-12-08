@@ -19,22 +19,16 @@ extender Depth Anything V2 (Yang et al., NeurIPS 2024) para estimación de profu
 Soy estudiante y debo defender cada línea en la presentación oral: explica qué haces y por qué.
 
 ## Estructura del repositorio
-- `Depth-Anything-V2/`: **código original sin modificar** (commit `a561b849`, guardado tal cual). No lo
-  modifiques salvo que una tarea lo pida; todo cambio va a la tabla de procedencia del `README.md`.
-- `agustin_depth_anything_v2/`: mi código (nuevo) y los archivos de tareas (`TASKS*.md`). Los scripts
-  importan el modelo agregando `Depth-Anything-V2/` a `sys.path`.
-- `prompts/`: mi registro de uso de IA (`registro_ia.md`) y las versiones del CLAUDE.md. No lo edites
-  salvo que te lo pida.
-- `Depth-Anything-V2/checkpoints/`: checkpoints relativos `depth_anything_v2_vits.pth` y
-  `depth_anything_v2_vitb.pth`. Los checkpoints métricos van en
+- `Depth-Anything-V2/`: **código original sin modificar** (commit `a561b849`, guardado tal cual). No lo modifiques salvo que una tarea lo pida; todo cambio va a la tabla de procedencia del `README.md`.
+- `agustin_depth_anything_v2/`: mi código (nuevo) y los archivos de tareas (`TASKS*.md`). Los scripts importan el modelo agregando `Depth-Anything-V2/` a `sys.path`.
+- `prompts/`: mi registro de uso de IA (`registro_ia.md`) y las versiones del CLAUDE.md. No lo edites salvo que te lo pida.
+- `Depth-Anything-V2/checkpoints/`: checkpoints relativos `depth_anything_v2_vits.pth` y  `depth_anything_v2_vitb.pth`. Los checkpoints métricos van en
   `Depth-Anything-V2/metric_depth/checkpoints/`. Los `*.pth` están en `.gitignore`.
 - `datasets/` (en `.gitignore`):
-  - `nyu_depth_v2/`: `nyu_depth_v2_labeled.mat` (MATLAB v7.3 → `h5py`) y `splits.mat` (`scipy.io`).
-    La evaluación usa las 654 imágenes de test listadas en `testNdxs` (índices desde 1).
-  - `kitti/depth_selection/val_selection_cropped/`: `image/`, `groundtruth_depth/`, `velodyne_raw/`,
-    `intrinsics/` (1000 archivos cada una). Los PNG de profundidad son uint16, metros = valor / 256,
-    0 = inválido. Las carpetas `test_*` no tienen ground truth.
-  - `kitti/devkit/`: devkit oficial de KITTI (readme con el formato de profundidad).
+- `nyu_depth_v2/`: `nyu_depth_v2_labeled.mat` (MATLAB v7.3 -> `h5py`) y `splits.mat` (`scipy.io`). La evaluación usa las 654 imágenes de test listadas en `testNdxs` (índices desde 1).
+- `kitti/depth_selection/val_selection_cropped/`: `image/`, `groundtruth_depth/`, `velodyne_raw/`, `intrinsics/` (1000 archivos cada una). Los PNG de profundidad son uint16, metros = valor / 256, 0 = inválido. Las carpetas `test_*` no tienen ground truth.
+- `kitti/devkit_depth/devkit/readme.txt`: readme del devkit oficial de KITTI (formato de profundidad).
+- Se esta guardando los resultados en resultados/
 
 ## Entorno y comandos
 - Local: Windows + VS Code, gestionado con **uv** en la raíz del repo (Python 3.11, PyTorch desde el

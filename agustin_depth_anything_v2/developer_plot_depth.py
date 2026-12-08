@@ -1,25 +1,11 @@
 import random
 import sys
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import torch
 
 from dataset import KITTI_IMAGES, NYU_TEST_IDX, load_kitti, load_nyu
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'Depth-Anything-V2'))
-from depth_anything_v2.dpt import DepthAnythingV2
-
-# Must match the checkpoint (same values as model_configs in Depth-Anything-V2/run.py)
-MODEL_CONFIGS = {
-    'vits': {'encoder': 'vits', 'features': 64, 'out_channels': [48, 96, 192, 384]},
-    'vitb': {'encoder': 'vitb', 'features': 128, 'out_channels': [96, 192, 384, 768]},
-}
-
-# Same device that image2tensor picks, so model and input end up together
-DEVICE = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+from model import load_model
 
 
 def main_depth(dataset, encoder='vits'):
@@ -30,9 +16,7 @@ def main_depth(dataset, encoder='vits'):
         idx = random.randrange(len(KITTI_IMAGES))
         image, depth_gt, valid = load_kitti(idx)
 
-    model = DepthAnythingV2(**MODEL_CONFIGS[encoder])
-    model.load_state_dict(torch.load(ROOT / 'Depth-Anything-V2' / 'checkpoints' / f'depth_anything_v2_{encoder}.pth', map_location='cpu'))
-    model = model.to(DEVICE).eval()
+    model = load_model(encoder)
 
     pred = model.infer_image(image)  # BGR uint8 in, relative inverse depth (disparity) out
 

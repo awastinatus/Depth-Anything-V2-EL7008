@@ -3,3 +3,6 @@
 __pycache__/
 depth_vis/
 .venv/
+agustin_depth_anything_v2/da3_env/
+Depth-Anything-3/
+.claude/

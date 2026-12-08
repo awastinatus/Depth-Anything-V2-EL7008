@@ -1,7 +1,7 @@
 import torch
 
 from dataset import load_nyu
-from developer_plot_depth import DEVICE, MODEL_CONFIGS, ROOT, DepthAnythingV2
+from model import load_model
 
 # Modules from TASKS0 #3, in execution order. The whole model can't be hooked: infer_image calls
 # self.forward() directly, which skips hooks. patch_embed's input is the output of image2tensor.
@@ -30,9 +30,7 @@ def hook(name):
     return lambda module, inputs, output: print(f'{name}\n    in:  {shapes(inputs)}\n    out: {shapes(output)}')
 
 
-model = DepthAnythingV2(**MODEL_CONFIGS['vits'])
-model.load_state_dict(torch.load(ROOT / 'Depth-Anything-V2' / 'checkpoints' / 'depth_anything_v2_vits.pth', map_location='cpu'))
-model = model.to(DEVICE).eval()
+model = load_model('vits')
 
 modules = dict(model.named_modules())
 for name in MODULES:
