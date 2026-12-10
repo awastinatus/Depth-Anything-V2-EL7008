@@ -1,0 +1,15 @@
+# TASKS4 — Demostración mínima
+
+## Contexto
+- Enunciado (ficha del proyecto 3): "Estimación de profundidad en video desde la webcam o el celular,  con lectura de distancia métrica a un objeto señalado y nube de puntos 3D." Debe correr en vivo ante el tutor, si no se puede por cómputo, se acepta correrla en Colab durante la sesión (no se aceptan solo videos grabados).
+- El día de la demo (presencial) solo tengo un notebook sin GPU, Google Colab y mi celular. La demo se programa en mi PC con GPU, pero tiene que correr en CPU en el notebook.
+- Modelo: el métrico oficial Small de interior, `Depth-Anything-V2/metric_depth/checkpoints/depth_anything_v2_metric_hypersim_vits.pth` (entrenado con Hypersim, `max_depth = 20`), porque la demo es en una sala. Mi modelo de KITTI  (`agustin_depth_anything_v2/checkpoints/latest.pth`, `max_depth = 80`) queda como opción para exterior. Small es el único tamaño que corre fluido en CPU.
+- Distancia = Z, la profundidad a lo largo del eje de la cámara, como en `pseudo_lidar.py`. Se reutilizan `depth_to_points(depth, K)` y la función de distancia por caja de `pseudo_lidar.py`.
+- Todo el código de la demostración en vivo va en `agustin_depth_anything_v2/demo/` (scripts, notebook de Colab y las matrices K de las cámaras en `demo/camera/`), los resultados de la validación van en `agustin_depth_anything_v2/resultados/demo/`. La demo importa `pseudo_lidar.py` desde `agustin_depth_anything_v2/` (hay que agregar esa carpeta a `sys.path`, porque Python solo busca en la carpeta del script).
+
+1. ✅ Crea `agustin_depth_anything_v2/demo/demo.py`, que lea video de la webcam o del celular (índice de cámara o URL de una app como DroidCam o IP Webcam), estime la profundidad métrica de cada cuadro con el modelo elegido (`--model interior` o `--model propio`) usando un `input_size` reducido para que corra en CPU, y muestre lado a lado el video y el mapa de profundidad, con los FPS en pantalla.
+2. ✅ Agrega a `demo.py` la distancia a un objeto señalado: el usuario dibuja una caja con el mouse sobre el video y se muestra en vivo la distancia en metros (función de `pseudo_lidar.py`). Con una tecla se guardan el cuadro, la caja y la distancia en `resultados/demo/`, para la validación con huincha.
+3. ✅ Crea `agustin_depth_anything_v2/demo/calibrate_camera.py`: con la cámara que se va a usar, captura fotos de un tablero de ajedrez impreso (una tecla guarda cada foto), calibra con `cv2.calibrateCamera` a la misma resolución que usa la demo y guarda la matriz K en
+`agustin_depth_anything_v2/demo/camera/K_<nombre>.txt`, en el mismo formato que los intrínsecos de KITTI (9 números).
+4. ✅ Agrega a `demo.py` la nube de puntos 3D: con una tecla se congela el cuadro y se abre su nube coloreada con open3d, calculada con `depth_to_points` y el archivo K de la cámara usada (tarea 3).
+5. Crea `agustin_depth_anything_v2/demo/demo_colab.ipynb` (plan B, GPU T4): clona mi repo privado con un  token guardado en los Secrets de Colab, descarga los checkpoints, captura cuadros de la webcam del navegador con JavaScript y muestra la profundidad, la distancia en una caja dada por coordenadas y la nube de puntos 3D con plotly.

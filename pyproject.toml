@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 dependencies = [
     "h5py>=3.16.0",
     "matplotlib>=3.11.2",
+    "open3d>=0.20.0",
     "opencv-python>=5.1.0.95",
     "scipy>=1.17.1",
     "tensorboard>=2.22.0",
