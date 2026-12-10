@@ -1,0 +1,148 @@
+image,camera,light,object,real_m,input_size,estimated_m
+20261210_181427.png,celular,,tabla,0.5,252,0.901
+20261210_181427.png,celular,,tabla,0.5,364,0.675
+20261210_181427.png,celular,,tabla,0.5,518,0.528
+20261210_181527.png,celular,,peluche,1.0,252,3.982
+20261210_181527.png,celular,,peluche,1.0,364,2.918
+20261210_181527.png,celular,,peluche,1.0,518,2.151
+20261210_181607.png,celular,,perfume,1.05,252,4.510
+20261210_181607.png,celular,,perfume,1.05,364,2.937
+20261210_181607.png,celular,,perfume,1.05,518,2.212
+20261210_181611.png,celular,,figura gato,1.0,252,3.881
+20261210_181611.png,celular,,figura gato,1.0,364,2.780
+20261210_181611.png,celular,,figura gato,1.0,518,2.144
+20261210_181746.png,celular,,santa claus,2.0,252,3.619
+20261210_181746.png,celular,,santa claus,2.0,364,2.767
+20261210_181746.png,celular,,santa claus,2.0,518,2.312
+20261210_181813.png,celular,,pies reno,2.6,252,4.468
+20261210_181813.png,celular,,pies reno,2.6,364,3.445
+20261210_181813.png,celular,,pies reno,2.6,518,3.043
+20261210_181846.png,celular,,amuleto chino,2.8,252,4.413
+20261210_181846.png,celular,,amuleto chino,2.8,364,3.415
+20261210_181846.png,celular,,amuleto chino,2.8,518,3.105
+20261210_181854.png,celular,,foto gato,2.75,252,4.684
+20261210_181854.png,celular,,foto gato,2.75,364,3.513
+20261210_181854.png,celular,,foto gato,2.75,518,3.170
+20261210_181934.png,celular,,funko pop,2.0,252,4.390
+20261210_181934.png,celular,,funko pop,2.0,364,3.418
+20261210_181934.png,celular,,funko pop,2.0,518,3.103
+20261210_191148.png,webcam_pc,con luz,tabla,0.5,252,1.455
+20261210_191148.png,webcam_pc,con luz,tabla,0.5,364,0.808
+20261210_191148.png,webcam_pc,con luz,tabla,0.5,518,0.726
+20261210_191208.png,webcam_pc,con luz,peluche,1.0,252,3.441
+20261210_191208.png,webcam_pc,con luz,peluche,1.0,364,2.458
+20261210_191208.png,webcam_pc,con luz,peluche,1.0,518,1.688
+20261210_191230.png,webcam_pc,con luz,figura gato,1.0,252,2.875
+20261210_191230.png,webcam_pc,con luz,figura gato,1.0,364,2.179
+20261210_191230.png,webcam_pc,con luz,figura gato,1.0,518,1.347
+20261210_191301.png,webcam_pc,con luz,perfume,1.15,252,2.867
+20261210_191301.png,webcam_pc,con luz,perfume,1.15,364,1.832
+20261210_191301.png,webcam_pc,con luz,perfume,1.15,518,1.247
+20261210_191332.png,webcam_pc,con luz,santa claus,2.0,252,2.892
+20261210_191332.png,webcam_pc,con luz,santa claus,2.0,364,2.144
+20261210_191332.png,webcam_pc,con luz,santa claus,2.0,518,1.795
+20261210_191358.png,webcam_pc,con luz,funko pop,2.0,252,3.449
+20261210_191358.png,webcam_pc,con luz,funko pop,2.0,364,2.804
+20261210_191358.png,webcam_pc,con luz,funko pop,2.0,518,2.426
+20261210_191423.png,webcam_pc,con luz,amuleto chino,2.8,252,3.528
+20261210_191423.png,webcam_pc,con luz,amuleto chino,2.8,364,2.987
+20261210_191423.png,webcam_pc,con luz,amuleto chino,2.8,518,2.654
+20261210_191443.png,webcam_pc,con luz,foto gato,2.8,252,3.651
+20261210_191443.png,webcam_pc,con luz,foto gato,2.8,364,3.052
+20261210_191443.png,webcam_pc,con luz,foto gato,2.8,518,2.634
+20261210_191509.png,webcam_pc,con luz,pies reno,2.6,252,3.334
+20261210_191509.png,webcam_pc,con luz,pies reno,2.6,364,2.710
+20261210_191509.png,webcam_pc,con luz,pies reno,2.6,518,2.445
+20261210_191522.png,webcam_pc,con luz,maniqui,2.65,252,3.425
+20261210_191522.png,webcam_pc,con luz,maniqui,2.65,364,2.688
+20261210_191522.png,webcam_pc,con luz,maniqui,2.65,518,2.428
+20261210_191655.png,webcam_pc,sin luz,tabla,0.5,252,1.445
+20261210_191655.png,webcam_pc,sin luz,tabla,0.5,364,1.157
+20261210_191655.png,webcam_pc,sin luz,tabla,0.5,518,1.120
+20261210_191719.png,webcam_pc,sin luz,peluche,1.0,252,3.018
+20261210_191719.png,webcam_pc,sin luz,peluche,1.0,364,2.011
+20261210_191719.png,webcam_pc,sin luz,peluche,1.0,518,1.421
+20261210_191733.png,webcam_pc,sin luz,figura gato,1.0,252,2.768
+20261210_191733.png,webcam_pc,sin luz,figura gato,1.0,364,1.873
+20261210_191733.png,webcam_pc,sin luz,figura gato,1.0,518,1.231
+20261210_191758.png,webcam_pc,sin luz,perfume,1.15,252,2.966
+20261210_191758.png,webcam_pc,sin luz,perfume,1.15,364,1.703
+20261210_191758.png,webcam_pc,sin luz,perfume,1.15,518,1.286
+20261210_191826.png,webcam_pc,sin luz,santa claus,2.0,252,2.933
+20261210_191826.png,webcam_pc,sin luz,santa claus,2.0,364,2.162
+20261210_191826.png,webcam_pc,sin luz,santa claus,2.0,518,1.951
+20261210_191845.png,webcam_pc,sin luz,funko pop,2.0,252,3.308
+20261210_191845.png,webcam_pc,sin luz,funko pop,2.0,364,2.700
+20261210_191845.png,webcam_pc,sin luz,funko pop,2.0,518,2.465
+20261210_191903.png,webcam_pc,sin luz,amuleto chino,2.8,252,3.591
+20261210_191903.png,webcam_pc,sin luz,amuleto chino,2.8,364,2.967
+20261210_191903.png,webcam_pc,sin luz,amuleto chino,2.8,518,2.640
+20261210_191945.png,webcam_pc,sin luz,foto gato,2.8,252,3.411
+20261210_191945.png,webcam_pc,sin luz,foto gato,2.8,364,2.868
+20261210_191945.png,webcam_pc,sin luz,foto gato,2.8,518,2.607
+20261210_192010.png,webcam_pc,sin luz,pies reno,2.6,252,3.476
+20261210_192010.png,webcam_pc,sin luz,pies reno,2.6,364,2.605
+20261210_192010.png,webcam_pc,sin luz,pies reno,2.6,518,2.414
+20261210_192039.png,webcam_pc,sin luz,maniqui,2.65,252,3.480
+20261210_192039.png,webcam_pc,sin luz,maniqui,2.65,364,2.676
+20261210_192039.png,webcam_pc,sin luz,maniqui,2.65,518,2.469
+20261210_192245.png,webcam_pc,sin luz,tabla,0.5,252,1.304
+20261210_192245.png,webcam_pc,sin luz,tabla,0.5,364,1.110
+20261210_192245.png,webcam_pc,sin luz,tabla,0.5,518,1.046
+20261210_192251.png,webcam_pc,sin luz,peluche,1.0,252,2.949
+20261210_192251.png,webcam_pc,sin luz,peluche,1.0,364,2.010
+20261210_192251.png,webcam_pc,sin luz,peluche,1.0,518,1.399
+20261210_192306.png,webcam_pc,sin luz,figura gato,1.0,252,2.705
+20261210_192306.png,webcam_pc,sin luz,figura gato,1.0,364,1.912
+20261210_192306.png,webcam_pc,sin luz,figura gato,1.0,518,1.318
+20261210_192314.png,webcam_pc,sin luz,perfume,1.15,252,2.801
+20261210_192314.png,webcam_pc,sin luz,perfume,1.15,364,1.654
+20261210_192314.png,webcam_pc,sin luz,perfume,1.15,518,1.336
+20261210_192351.png,webcam_pc,sin luz,santa claus,2.0,252,2.844
+20261210_192351.png,webcam_pc,sin luz,santa claus,2.0,364,2.216
+20261210_192351.png,webcam_pc,sin luz,santa claus,2.0,518,1.945
+20261210_192408.png,webcam_pc,sin luz,funko pop,2.0,252,3.273
+20261210_192408.png,webcam_pc,sin luz,funko pop,2.0,364,2.683
+20261210_192408.png,webcam_pc,sin luz,funko pop,2.0,518,2.411
+20261210_192424.png,webcam_pc,sin luz,amuleto chino,2.8,252,3.523
+20261210_192424.png,webcam_pc,sin luz,amuleto chino,2.8,364,2.910
+20261210_192424.png,webcam_pc,sin luz,amuleto chino,2.8,518,2.606
+20261210_192529.png,webcam_pc,sin luz,foto gato,2.8,252,3.386
+20261210_192529.png,webcam_pc,sin luz,foto gato,2.8,364,3.005
+20261210_192529.png,webcam_pc,sin luz,foto gato,2.8,518,2.690
+20261210_192550.png,webcam_pc,sin luz,pies reno,2.6,252,3.331
+20261210_192550.png,webcam_pc,sin luz,pies reno,2.6,364,2.631
+20261210_192550.png,webcam_pc,sin luz,pies reno,2.6,518,2.367
+20261210_192558.png,webcam_pc,sin luz,maniqui,2.65,252,3.320
+20261210_192558.png,webcam_pc,sin luz,maniqui,2.65,364,2.700
+20261210_192558.png,webcam_pc,sin luz,maniqui,2.65,518,2.430
+20261210_192637.png,webcam_pc,con luz,tabla,0.5,252,1.812
+20261210_192637.png,webcam_pc,con luz,tabla,0.5,364,0.822
+20261210_192637.png,webcam_pc,con luz,tabla,0.5,518,0.852
+20261210_192649.png,webcam_pc,con luz,peluche,1.0,252,3.282
+20261210_192649.png,webcam_pc,con luz,peluche,1.0,364,2.296
+20261210_192649.png,webcam_pc,con luz,peluche,1.0,518,1.728
+20261210_192703.png,webcam_pc,con luz,figura gato,1.0,252,2.502
+20261210_192703.png,webcam_pc,con luz,figura gato,1.0,364,2.139
+20261210_192703.png,webcam_pc,con luz,figura gato,1.0,518,1.494
+20261210_192715.png,webcam_pc,con luz,perfume,1.15,252,2.771
+20261210_192715.png,webcam_pc,con luz,perfume,1.15,364,1.686
+20261210_192715.png,webcam_pc,con luz,perfume,1.15,518,1.414
+20261210_192733.png,webcam_pc,con luz,santa claus,2.0,252,2.556
+20261210_192733.png,webcam_pc,con luz,santa claus,2.0,364,2.030
+20261210_192733.png,webcam_pc,con luz,santa claus,2.0,518,1.907
+20261210_192744.png,webcam_pc,con luz,funko pop,2.0,252,3.435
+20261210_192744.png,webcam_pc,con luz,funko pop,2.0,364,2.884
+20261210_192744.png,webcam_pc,con luz,funko pop,2.0,518,2.429
+20261210_192759.png,webcam_pc,con luz,amuleto chino,2.8,252,3.588
+20261210_192759.png,webcam_pc,con luz,amuleto chino,2.8,364,3.045
+20261210_192759.png,webcam_pc,con luz,amuleto chino,2.8,518,2.552
+20261210_192822.png,webcam_pc,con luz,foto gato,2.8,252,3.602
+20261210_192822.png,webcam_pc,con luz,foto gato,2.8,364,3.122
+20261210_192822.png,webcam_pc,con luz,foto gato,2.8,518,2.580
+20261210_192831.png,webcam_pc,con luz,pies reno,2.6,252,3.299
+20261210_192831.png,webcam_pc,con luz,pies reno,2.6,364,2.709
+20261210_192831.png,webcam_pc,con luz,pies reno,2.6,518,2.458
+20261210_192848.png,webcam_pc,con luz,maniqui,2.65,252,3.353
+20261210_192848.png,webcam_pc,con luz,maniqui,2.65,364,2.763
+20261210_192848.png,webcam_pc,con luz,maniqui,2.65,518,2.310
