@@ -117,3 +117,45 @@
 - **Correcciones (hechas por mí o pedidas a Claude):** Yo elegí las imágenes de KITTI (29, 37, 289, 328, 442 y 787) con una hoja de miniaturas que Claude generó (`developer_kitti_thumbnails.py`). Claude propuso las de NYU según las etiquetas de espejo y ventana (310, 299, 26, 3, 138), pedí una sexta distinta, y Claude descartó un televisor (#84, AbsRel 0.024, no muestra falla) y eligió la #136 (mamparas de vidrio, AbsRel 0.113). La ruta de las fotos propias se cambió a `datasets/casos_falla_propias/`, el nombre de mi carpeta.
 - **Archivos modificados:** `agustin_depth_anything_v2/eval_relative.py` (la alineación de escala y desplazamiento pasó a una función `align`, el resultado es el mismo).
 - **Archivos nuevos:** `agustin_depth_anything_v2/failure_cases.py`, `agustin_depth_anything_v2/developer_kitti_thumbnails.py`, `agustin_depth_anything_v2/resultados/casos_falla/` (40 figuras) y `agustin_depth_anything_v2/resultados/miniaturas_kitti/` (10 hojas de miniaturas). Fotos propias en `datasets/casos_falla_propias/` (en `.gitignore`).
+
+## <03-12-2026> · TASKS3 #5 · da3_predict.py y failure_cases.py
+- **Prompt:** "ahora sigue con la tarea 5 de @agustin_depth_anything_v2/TASKS3.md".
+- **Resultado:** DA3METRIC-LARGE corre en un entorno uv aparte (`agustin_depth_anything_v2/da3_env/`), porque DA3 exige numpy < 2. `da3_predict.py` pasa la salida a metros como dice el README de DA3 (focal · salida / 300, con la focal de K escalada a la resolución procesada), evalúa las 1000 imágenes de validación de KITTI con el mismo protocolo de la tarea 2 y guarda las predicciones de las 40 imágenes de las figuras. `failure_cases.py` las agrega como columna extra (en las fotos propias, sin K, se muestra 1 / salida). AbsRel / RMSE / δ1: propio 0.094 / 3.411 / 0.910, DA3METRIC-LARGE 0.114 / 3.933 / 0.873, oficial 0.132 / 5.261 / 0.806. DA3 es Large y no vio KITTI, y aun así queda entre los dos Small.
+- **Correcciones (hechas por mí o pedidas a Claude):** Ninguna de mi parte. Claude agregó `addict` al entorno de DA3 (DA3 lo usa sin declararlo) y pasa las imágenes de a una, porque varias imágenes en una llamada se tratan como vistas de la misma escena.
+- **Archivos modificados:** `agustin_depth_anything_v2/failure_cases.py`.
+- **Archivos nuevos:** `agustin_depth_anything_v2/da3_predict.py`, `agustin_depth_anything_v2/resultados/metric_da3metric_large.csv`, `agustin_depth_anything_v2/resultados/da3_comparison.tex` y `agustin_depth_anything_v2/resultados/da3/` (40 `.npy`). Código de DA3 en `Depth-Anything-3/` y entorno en `agustin_depth_anything_v2/da3_env/` (ambos en `.gitignore`).
+
+## <06-12-2026> · TASKS4 #1 · demo/demo.py
+- **Prompt:** "Necesito que leas el contexto completo de TASKS4 y luego haz la tarea 1 de @agustin_depth_anything_v2/TASKS4.md"
+- **Resultado:** `demo.py` lee video de la webcam (índice) o del celular (URL de DroidCam), estima la profundidad métrica de cada cuadro con `--model interior` (Hypersim, 20 m) o `--model propio` (mi KITTI, 80 m) y muestra lado a lado el video y el mapa de profundidad, con los FPS y el rango en metros. En CPU a 1280×720: `--input-size` 252 da 5.7 FPS y 518 da 0.9 FPS.
+- **Correcciones (hechas por mí o pedidas a Claude):** Ninguna en el código. El índice 0 era la cámara virtual de DroidCam (pantalla verde) y la webcam del PC es el 1; para el celular se usa la URL `http://<ip>:4747/video`. 
+- **Archivos modificados:** `pyproject.toml` y `uv.lock` (se agregó `open3d` con `uv add`).
+- **Archivos nuevos:** `agustin_depth_anything_v2/demo/demo.py`.
+
+## <06-12-2026> · TASKS4 #2 · demo/demo.py
+- **Prompt:** "ahora haz la tarea 2 de @agustin_depth_anything_v2/TASKS4.md"
+- **Resultado:** Se dibuja una caja con el mouse y se muestra en vivo la distancia (mediana de Z en la caja, con `depth_to_points` y `box_distance` de `pseudo_lidar.py`). La tecla `s` guarda el cuadro limpio, la vista completa (`_vista.png`) y una fila en `resultados/demo/mediciones.csv`.
+- **Correcciones (hechas por mí o pedidas a Claude):** Pedí que se guardara también la imagen con la caja y el mapa de calor (antes solo se guardaba el cuadro limpio), así se agregó `_vista.png`. Claude pasó las coordenadas de la caja a enteros de Python porque `cv2.rectangle` no acepta enteros de numpy.
+- **Archivos modificados:** `agustin_depth_anything_v2/demo/demo.py`.
+- **Archivos nuevos:** capturas y `mediciones.csv` en `agustin_depth_anything_v2/resultados/demo/`.
+
+## <06-12-2026> · TASKS4 #3 · demo/calibrate_camera.py
+- **Prompt:** "entonces ahora haz la tarea 3 de @agustin_depth_anything_v2/TASKS4.md"
+- **Resultado:** `calibrate_camera.py` muestra la cámara, marca el tablero cuando lo detecta y guarda una foto con `c`. Al salir calibra con todas las fotos (`findChessboardCorners`, `cornerSubPix` y `calibrateCamera`) y escribe K en `demo/camera/K_<nombre>.txt` (9 números, como KITTI). K no depende del tamaño de los cuadrados, por eso el tablero se define en unidades de cuadro. Webcam del PC (640×480): 83 fotos, error de reproyección (RMS) 0.321 px, fx 650.8. Celular (1280×720, 10-12-2026): 37 fotos, RMS 0.345 px, fx 850.7.
+- **Correcciones (hechas por mí o pedidas a Claude):** Imprimí un tablero de 10×7 cuadros (9×6 esquinas). Borré las fotos malas (tablero curvo o borroso), que subían el RMS a 1.1–1.8 px y sesgaban fx ~5%. Al borrar fotos, el nombre de la siguiente se repetía y sobrescribía una existente, Claude lo cambió a "número más alto + 1".
+- **Archivos modificados:** ninguno.
+- **Archivos nuevos:** `agustin_depth_anything_v2/demo/calibrate_camera.py`, `agustin_depth_anything_v2/demo/camera/K_webcam_pc.txt`, `agustin_depth_anything_v2/demo/camera/K_celular.txt` y las fotos de calibración en `demo/camera/fotos_webcam_pc/` y `demo/camera/fotos_celular/`.
+
+## <06-12-2026> · TASKS4 #4 · demo/demo.py
+- **Prompt:** "ahora haz la tarea 4 de @agustin_depth_anything_v2/TASKS4.md"
+- **Resultado:** Con `p` se congela el cuadro y se abre su nube de puntos en open3d (`depth_to_points` con la K de `--camera`), coloreada con el mismo cuadro y girada (Y y Z invertidos) para verla derecha. Al cerrar la ventana el video sigue. En la vista lateral se ven las capas de profundidad de la escena y los *flying pixels* (estelas en los bordes de los objetos).
+- **Correcciones (hechas por mí o pedidas a Claude):** Ninguna en el código. Guardé capturas de la nube con la tecla `P` de open3d en `resultados/demo/nube/`.
+- **Archivos modificados:** `agustin_depth_anything_v2/demo/demo.py` (K se lee de `demo/camera/K_<--camera>.txt`).
+- **Archivos nuevos:** `agustin_depth_anything_v2/resultados/demo/nube/` (capturas de open3d).
+
+## <06-12-2026> · Validación con huincha · demo/validate_distances.py
+- **Prompt:** "arma un script con los resultados de las mediciones"
+- **Resultado:** Medí con huincha 10 objetos entre 0.5 y 2.8 m con el celular y con la webcam (con y sin luz). `validate_distances.py` vuelve a pasar cada captura por el modelo interior a 252, 364 y 518, con la misma caja y K, y compara con la huincha (reproduce exacto los 49 valores de la demo). Webcam a 518: AbsRel 0.25 en total y 0.09–0.10 para objetos a ≥ 1.5 m. Celular a 518: 0.51 y 0.23. A 252 los errores llegan a 1.0–1.55. La luz no influye. Los objetos cercanos (≤ 1.15 m) se sobrestiman con todas las configuraciones.
+- **Correcciones (hechas por mí o pedidas a Claude):** Con el celular a 252 las distancias salían 2–4 veces mayores. Claude sugirió que quizás medí mal, yo insistí en que las medidas estaban bien y propuse probar con la webcam con un alargador USB, lo que mostró que la cámara importa: la webcam (~52° de campo de visión, más cercano a Hypersim) se equivoca menos que el celular (~74°). Claude movió la etiqueta del eje x del gráfico porque se superponía.
+- **Archivos modificados:** ninguno.
+- **Archivos nuevos:** `agustin_depth_anything_v2/demo/validate_distances.py` y en `agustin_depth_anything_v2/resultados/demo/`: `distancias_reales.csv` (mis medidas con huincha), `validacion_distancias.csv`, `validacion_distancias.tex` y `validacion_distancias.png`.
