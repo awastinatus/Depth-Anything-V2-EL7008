@@ -159,3 +159,10 @@
 - **Correcciones (hechas por mí o pedidas a Claude):** Con el celular a 252 las distancias salían 2–4 veces mayores. Claude sugirió que quizás medí mal, yo insistí en que las medidas estaban bien y propuse probar con la webcam con un alargador USB, lo que mostró que la cámara importa: la webcam (~52° de campo de visión, más cercano a Hypersim) se equivoca menos que el celular (~74°). Claude movió la etiqueta del eje x del gráfico porque se superponía.
 - **Archivos modificados:** ninguno.
 - **Archivos nuevos:** `agustin_depth_anything_v2/demo/validate_distances.py` y en `agustin_depth_anything_v2/resultados/demo/`: `distancias_reales.csv` (mis medidas con huincha), `validacion_distancias.csv`, `validacion_distancias.tex` y `validacion_distancias.png`.
+
+## <10-12-2026> · TASKS4 #5 · demo/demo_colab.ipynb
+- **Prompt:** "ahora haz la tarea 5 de TASKS4"
+- **Resultado:** Notebook de Colab (plan B, GPU T4) que clona mi repo privado con el token guardado en los Secrets de Colab (`GITHUB_TOKEN`), descarga el checkpoint de Hypersim de Hugging Face y lee mi `latest.pth` desde Google Drive si `MODEL = 'propio'`. Captura la webcam del navegador con JavaScript (`getUserMedia` a 640×480 y un `grabFrame()` que devuelve cada cuadro como JPEG), muestra en vivo el video y la profundidad lado a lado a 518 con los FPS, mide la distancia en una caja dada por coordenadas (con una grilla cada 50 px para leerlas en el cuadro congelado) y dibuja la nube de puntos 3D con plotly (1 de cada 3 píxeles por eje, 34 000 puntos). Reutiliza `depth_to_points` y `box_distance` de `pseudo_lidar.py`. Lo probé en Colab y funciona.
+- **Correcciones (hechas por mí o pedidas a Claude):** Elegí Google Drive para mi checkpoint (no es público) y Claude cambió la ruta a mi carpeta de Drive. Antes de probarlo en Colab, Claude lo probó localmente simulando la cámara con una captura guardada (2.432 m contra 2.428 m de `demo.py`, por la compresión JPEG).
+- **Archivos modificados:** `agustin_depth_anything_v2/TASKS4.md` (tarea 5 marcada).
+- **Archivos nuevos:** `agustin_depth_anything_v2/demo/demo_colab.ipynb`.
